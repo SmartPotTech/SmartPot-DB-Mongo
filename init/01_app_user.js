@@ -11,6 +11,10 @@ const target = db.getSiblingDB(dbName);
 if (target.getUser(username)) {
     print(`El usuario ${username} ya existe en ${dbName}`);
 } else {
-    target.createUser({user: username, pwd: password, roles: [{role: "readWrite", db: dbName}]});
+    target.createUser({
+        user: username,
+        pwd: password,
+        roles: [{ role: "readWrite", db: dbName }],
+    });
     print(`Usuario ${username} creado con permisos readWrite sobre ${dbName}`);
 }

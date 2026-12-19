@@ -3,4 +3,6 @@ load("/opt/smartpot/schemas/collections.js");
 
 const target = db.getSiblingDB(process.env.SMARTPOT_DB_NAME || "smartpot");
 const results = applySmartPotSchemas(target);
-print(`Colecciones con validación: ${results.map((result) => result.name).join(", ")}`);
+print(
+    `Colecciones con validación: ${results.map((result) => result.name).join(", ")}`,
+);
